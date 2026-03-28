@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>重庆市计量质量检测研究院</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <h1 class="site-title">重庆市计量质量检测研究院</h1>
+      </div>
+    </header>
+    <nav class="site-nav" aria-label="主导航">
+      <div class="site-nav-inner">
+      <ul>
+        <li><a href="index.html#about">关于我们</a></li>
+        <li><a href="index.html#projects">检测项目</a></li>
+        <li><a href="index.html#cert">认证备案</a></li>
+        <li><a href="index.html#news">新闻中心</a></li>
+        <li><a href="index.html#contact">联系我们</a></li>
+        <li><a href="index.html#query" class="is-active">报告查询</a></li>
+      </ul>
+      </div>
+    </nav>
+
+    <main>
+      <p class="home-intro">
+        本院依法开展检验检测与计量检定工作。您可在下方输入<strong>报告编号</strong>查询已公开的报告信息。
+      </p>
+
+      <section class="query-panel" id="query" aria-labelledby="query-title">
+        <h2 id="query-title">报告查询</h2>
+        <form class="query-form" action="report.html" method="get" role="search">
+          <label for="report-no">报告编号</label>
+          <input
+            id="report-no"
+            name="no"
+            type="text"
+            placeholder="请输入完整报告编号"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">查询</button>
+        </form>
+        <div class="sample-reports">
+          <span class="sample-reports-label">编号（可点击试查）</span>
+          <div class="sample-reports-links">
+            <a href="report.html?no=2026-0810038118">2026-0810038118</a>
+            <a href="report.html?no=2026-0810038146">2026-0810038146</a>
+            <a href="report.html?no=2026-0810038201">2026-0810038201</a>
+            <a href="report.html?no=2026-0810038255">2026-0810038255</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section" id="about">
+        <h2>关于我们</h2>
+        <p>
+          重庆市计量质量检测研究院面向社会提供计量检定、校准及产品检验检测服务，保障量值准确可靠与产品质量安全。
+        </p>
+      </section>
+      <section class="home-section" id="projects">
+        <h2>检测项目</h2>
+        <p>涵盖长度、热学、力学、电磁、化学等领域计量与常见工业产品检测，具体可咨询业务受理窗口。</p>
+      </section>
+      <section class="home-section" id="cert">
+        <h2>认证备案</h2>
+        <p>资质能力与获证范围以主管部门公示及本院正式文件为准。</p>
+      </section>
+      <section class="home-section" id="news">
+        <h2>新闻中心</h2>
+        <p>通知公告与质量动态将在此栏目发布，敬请关注。</p>
+      </section>
+      <section class="home-section" id="contact">
+        <h2>联系我们</h2>
+        <p>如需现场办理或邮寄样品，请通过官网公布的办公地址与联系电话进行咨询。</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="index.html#about">关于我们</a>
+        <span>|</span>
+        <a href="index.html#contact">联系我们</a>
+        <span>|</span>
+        <a href="index.html#copyright">版权声明</a>
+      </div>
+      <p class="copyright" id="copyright">
+        Copyright © 2026 重庆市计量质量检测研究院 版权所有
+      </p>
+    </footer>
+  </body>
+</html>

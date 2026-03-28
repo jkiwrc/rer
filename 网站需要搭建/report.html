@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>报告查询 - 重庆市计量质量检测研究院</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <h1 class="site-title">重庆市计量质量检测研究院</h1>
+      </div>
+    </header>
+    <nav class="site-nav" aria-label="主导航">
+      <div class="site-nav-inner">
+      <ul>
+        <li><a href="index.html#about">关于我们</a></li>
+        <li><a href="index.html#projects">检测项目</a></li>
+        <li><a href="index.html#cert">认证备案</a></li>
+        <li><a href="index.html#news">新闻中心</a></li>
+        <li><a href="index.html#contact">联系我们</a></li>
+        <li><a href="index.html#query" class="is-active">报告查询</a></li>
+      </ul>
+      </div>
+    </nav>
+
+    <main class="main-report">
+      <header class="report-page-head">
+        <h2 class="page-heading">报告查询</h2>
+        <p class="report-back">
+          <a class="link-back" href="index.html#query">返回报告查询</a>
+        </p>
+      </header>
+      <div id="report-root" class="report-table-wrap"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="index.html#about">关于我们</a>
+        <span>|</span>
+        <a href="index.html#contact">联系我们</a>
+        <span>|</span>
+        <a href="index.html#copyright">版权声明</a>
+      </div>
+      <p class="copyright">
+        Copyright © 2026 重庆市计量质量检测研究院 版权所有
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var REPORTS = {
+          "2026-0810038118": {
+            company: "四川南方开创实业有限公司",
+            product: "对开多叶调节阀",
+            date: "2026年3月28日",
+            model: "500×400（mm）",
+          },
+          "2026-0810038146": {
+            company: "四川南方开创实业有限公司",
+            product: "止回阀",
+            date: "2026年3月28日",
+            model: "500×400（mm）",
+          },
+          "2026-0810038201": {
+            company: "重庆某机电设备有限公司",
+            product: "防火阀",
+            date: "2026年3月15日",
+            model: "800×600（mm）",
+          },
+          "2026-0810038255": {
+            company: "成都锦城通风制造有限公司",
+            product: "排烟防火阀",
+            date: "2026年3月20日",
+            model: "φ400（mm）",
+          },
+        };
+
+        var params = new URLSearchParams(window.location.search);
+        var no = (params.get("no") || "").trim();
+        var root = document.getElementById("report-root");
+
+        if (!no) {
+          root.innerHTML =
+            '<p class="not-found">请从首页输入报告编号进行查询。</p>';
+          return;
+        }
+
+        var row = REPORTS[no];
+        if (!row) {
+          root.innerHTML =
+            '<p class="not-found">未找到编号为「' +
+            escapeHtml(no) +
+            "」的报告信息，请核对编号后重试。</p>";
+          return;
+        }
+
+        root.innerHTML =
+          "<div class=\"report-table-outer\"><table class=\"report-table\"><tbody>" +
+          rowHtml("报告编号", no) +
+          rowHtml("公司名称", row.company) +
+          rowHtml("产品名称", row.product) +
+          rowHtml("签发日期", row.date) +
+          rowHtml("产品型号", row.model) +
+          "</tbody></table></div>";
+
+        function rowHtml(label, value) {
+          return (
+            "<tr><th scope=\"row\">" +
+            escapeHtml(label) +
+            "</th><td>" +
+            escapeHtml(value) +
+            "</td></tr>"
+          );
+        }
+
+        function escapeHtml(s) {
+          return String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        document.title = "报告 " + no + " - 重庆市计量质量检测研究院";
+      })();
+    </script>
+  </body>
+</html>
